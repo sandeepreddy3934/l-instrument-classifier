@@ -3,8 +3,9 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# Large archive files (> 100 MB)
+# Large archive files (> 100 MB) and deployment zips
 archive.zip
+*.zip
 *.h5
 
 # Virtual environments

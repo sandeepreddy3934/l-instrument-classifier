@@ -21,7 +21,14 @@ _DATASET_CACHE = None
 def get_cached_dataset_summary(force_refresh=False):
     global _DATASET_CACHE
     if _DATASET_CACHE is None or force_refresh:
-        _DATASET_CACHE = scan_dataset(config.DATASET_DIR)
+        scanned = scan_dataset(config.DATASET_DIR)
+        if scanned.get("valid"):
+            _DATASET_CACHE = scanned
+        elif os.path.exists(config.DATASET_SUMMARY_PATH):
+            with open(config.DATASET_SUMMARY_PATH, "r") as f:
+                _DATASET_CACHE = json.load(f)
+        else:
+            _DATASET_CACHE = scanned
     return _DATASET_CACHE
 
 # -------------------------------------------------------------
@@ -222,6 +229,15 @@ def api_samples():
 def serve_sample(filename):
     """Serves test sample image directly."""
     return send_from_directory(config.SAMPLE_TEST_DIR, secure_filename(filename))
+
+@app.route("/static/results/<path:filename>")
+def serve_generated_result(filename):
+    """Serves generated result images from /tmp/results in read-only environments, falling back to static/results."""
+    safe_name = secure_filename(filename)
+    tmp_candidate = os.path.join(config.RESULTS_DIR, safe_name)
+    if os.path.exists(tmp_candidate):
+        return send_from_directory(config.RESULTS_DIR, safe_name)
+    return send_from_directory(os.path.join(config.STATIC_DIR, "results"), safe_name)
 
 # -------------------------------------------------------------
 # Main Application Entry Point

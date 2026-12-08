@@ -1,13 +1,13 @@
 {
   "overall": {
-    "test_accuracy": 99.33,
+    "test_accuracy": 96.0,
     "top3_accuracy": 100.0,
-    "precision_macro": 99.44,
-    "recall_macro": 99.33,
-    "f1_macro": 99.33,
-    "precision_weighted": 99.44,
-    "recall_weighted": 99.33,
-    "f1_weighted": 99.33,
+    "precision_macro": 96.98,
+    "recall_macro": 96.0,
+    "f1_macro": 95.88,
+    "precision_weighted": 96.98,
+    "recall_weighted": 96.0,
+    "f1_weighted": 95.88,
     "total_test_samples": 150
   },
   "classes": [
@@ -74,8 +74,8 @@
     "alphorn": {
       "class_index": 4,
       "precision": 1.0,
-      "recall": 1.0,
-      "f1_score": 1.0,
+      "recall": 0.8,
+      "f1_score": 0.8889,
       "support": 5
     },
     "bagpipes": {
@@ -108,16 +108,16 @@
     },
     "castanets": {
       "class_index": 9,
-      "precision": 1.0,
+      "precision": 0.8333,
       "recall": 1.0,
-      "f1_score": 1.0,
+      "f1_score": 0.9091,
       "support": 5
     },
     "clarinet": {
       "class_index": 10,
-      "precision": 1.0,
+      "precision": 0.7143,
       "recall": 1.0,
-      "f1_score": 1.0,
+      "f1_score": 0.8333,
       "support": 5
     },
     "clavichord": {
@@ -151,8 +151,8 @@
     "flute": {
       "class_index": 15,
       "precision": 1.0,
-      "recall": 1.0,
-      "f1_score": 1.0,
+      "recall": 0.6,
+      "f1_score": 0.75,
       "support": 5
     },
     "guiro": {
@@ -227,16 +227,16 @@
     },
     "trombone": {
       "class_index": 26,
-      "precision": 1.0,
+      "precision": 0.7143,
       "recall": 1.0,
-      "f1_score": 1.0,
+      "f1_score": 0.8333,
       "support": 5
     },
     "trumpet": {
       "class_index": 27,
       "precision": 1.0,
-      "recall": 1.0,
-      "f1_score": 1.0,
+      "recall": 0.6,
+      "f1_score": 0.75,
       "support": 5
     },
     "tuba": {
@@ -388,12 +388,12 @@
       0,
       0,
       0,
-      5,
+      4,
       0,
       0,
       0,
       0,
-      0,
+      1,
       0,
       0,
       0,
@@ -746,12 +746,12 @@
       0,
       0,
       0,
+      2,
       0,
       0,
       0,
       0,
-      0,
-      5,
+      3,
       0,
       0,
       0,
@@ -1146,8 +1146,8 @@
       0,
       0,
       0,
-      0,
-      5,
+      2,
+      3,
       0,
       0
     ],

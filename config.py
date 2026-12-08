@@ -16,15 +16,21 @@ LAST_CHECKPOINT_PATH = os.path.join(MODELS_DIR, "last_checkpoint.pth")
 LABELS_PATH = os.path.join(MODELS_DIR, "labels.json")
 HISTORY_PATH = os.path.join(MODELS_DIR, "training_history.json")
 EVALUATION_PATH = os.path.join(MODELS_DIR, "evaluation_results.json")
+DATASET_SUMMARY_PATH = os.path.join(MODELS_DIR, "dataset_summary.json")
 
-# Static directories
+# Static directories (use /tmp when running on read-only serverless hosts like Vercel)
 STATIC_DIR = os.path.join(BASE_DIR, "static")
-UPLOADS_DIR = os.path.join(STATIC_DIR, "uploads")
-RESULTS_DIR = os.path.join(STATIC_DIR, "results")
-
-# Ensure critical directories exist
-for path in [MODELS_DIR, PRETRAINED_DIR, STATIC_DIR, UPLOADS_DIR, RESULTS_DIR]:
-    os.makedirs(path, exist_ok=True)
+IS_READONLY_ENV = bool(os.environ.get("VERCEL")) or not os.access(BASE_DIR, os.W_OK)
+if IS_READONLY_ENV:
+    UPLOADS_DIR = os.path.join("/tmp", "uploads")
+    RESULTS_DIR = os.path.join("/tmp", "results")
+    for path in [UPLOADS_DIR, RESULTS_DIR]:
+        os.makedirs(path, exist_ok=True)
+else:
+    UPLOADS_DIR = os.path.join(STATIC_DIR, "uploads")
+    RESULTS_DIR = os.path.join(STATIC_DIR, "results")
+    for path in [MODELS_DIR, PRETRAINED_DIR, STATIC_DIR, UPLOADS_DIR, RESULTS_DIR]:
+        os.makedirs(path, exist_ok=True)
 
 # Image & Deep Learning parameters
 IMAGE_SIZE = (224, 224)
